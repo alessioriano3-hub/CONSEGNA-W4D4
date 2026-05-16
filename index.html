@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cerca Lavoro</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    .search-box { margin-bottom: 20px; }
+    input { padding: 8px; margin-right: 10px; width: 200px; }
+    button { padding: 8px 15px; cursor: pointer; background-color: #007BFF; color: white; border: none; border-radius: 4px; }
+    button:hover { background-color: #0056b3; }
+    ul { list-style-type: none; padding: 0; }
+    li { padding: 10px; border-bottom: 1px solid #ddd; }
+    .no-results { color: #888; font-style: italic; }
+  </style>
+</head>
+<body>
+
+  <h2>Trova il tuo prossimo lavoro</h2>
+
+
+  <div class="search-box">
+    <input type="text" id="job-title-input" placeholder="Titolo lavorativo (es. dev)">
+    <input type="text" id="job-location-input" placeholder="Posizione (es. US)">
+    <button id="search-btn">Cerca</button>
+  </div>
+
+
+  <h3>Risultati Trovati: <span id="counter">0</span></h3>
+  <ul id="results-list">
+    <li class="no-results">Inserisci i filtri e clicca su cerca.</li>
+  </ul>
+
+  <script>
+    
+
+    function ricercaLavoro(jobTitle, luogoLavoro) {
+      const lowerTitle = jobTitle.toLowerCase();
+      const lowerLocation = luogoLavoro.toLowerCase();
+
+      const filteredJobs = jobs.filter(job => {
+        const matchTitle = job.title.toLowerCase().includes(lowerTitle);
+        const matchLocation = job.location.toLowerCase().includes(lowerLocation);
+        return matchTitle && matchLocation;
+      });
+
+      return {
+        result: filteredJobs,
+        count: filteredJobs.length
+      };
+    }
+
+
+
+
+    document.getElementById("search-btn").addEventListener("click", function() {
+      console.log("--- NUOVA RICERCA AVVIATA ---");
+
+
+      const titleValue = document.getElementById("job-title-input").value;
+      const locationValue = document.getElementById("job-location-input").value;
+      
+      console.log("Valore input titolo recuperato:", titleValue);
+      console.log("Valore input location recuperato:", locationValue);
+
+
+      const searchResult = searchJobs(titleValue, locationValue);
+      console.log("Oggetto generato dall'algoritmo:", searchResult);
+
+
+      const resultsList = document.getElementById("results-list");
+      const counterSpan = document.getElementById("counter");
+
+
+      resultsList.innerHTML = "";
+      counterSpan.textContent = searchResult.count;
+      console.log("Contatore aggiornato sulla pagina:", searchResult.count);
+
+
+      if (searchResult.count === 0) {
+        console.log("Nessun risultato trovato per questa combinazione.");
+        resultsList.innerHTML = "<li class='no-results'>Nessun risultato trovato. Riprova con altri termini.</li>";
+        return; 
+      }
+
+
+      console.log("Inizio ciclo FOR per stampare i risultati nell'HTML...");
+      for (let i = 0; i < searchResult.result.length; i++) {
+        const currentJob = searchResult.result[i];
+        console.log(`[Ciclo For - Giro ${i}] Elaboro l'annuncio:`, currentJob);
+
+
+        const li = document.createElement("li");
+        
+
+        li.innerHTML = `<strong>${currentJob.title}</strong> - 📍 <em>${currentJob.location}</em>`;
+        
+
+        resultsList.appendChild(li);
+      }
+      
+      console.log("Stampa dei risultati completata con successo!");
+    });
+  </script>
+</body>
+</html>
